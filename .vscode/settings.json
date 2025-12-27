@@ -1,0 +1,4 @@
+{
+    "python.defaultInterpreterPath": "/workspaces/vortex-inclusion/work/2025-12-27/.venv/bin/python",
+    "python.envFile": "${workspaceFolder}/work/2025-12-27/.env"
+}

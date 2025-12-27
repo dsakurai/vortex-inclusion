@@ -1,0 +1,11 @@
+[project]
+name = "TestPythonProject"
+version = "0.1.0"
+# description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "givernylocal>=3.5.1",
+    "ipykernel>=7.1.0",
+    "pip>=25.3",
+]
