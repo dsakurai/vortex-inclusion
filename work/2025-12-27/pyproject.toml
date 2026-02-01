@@ -5,7 +5,8 @@ version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "givernylocal>=3.5.1",
+    "givernylocal>=3.5.1", # For Johns Hopkins Turbulence Database
     "ipykernel>=7.1.0",
     "pip>=25.3",
+    "vtk~=9.5",
 ]

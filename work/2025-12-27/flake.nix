@@ -16,11 +16,16 @@
         # Python
         pkgs.python311
         pkgs.python311Packages.numpy # Consistence with ParaView 6
+        pkgs.xorg.libX11
       ];
       
       shellHook = ''
 
+        # glibc for VTK
         export LD_LIBRARY_PATH="${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
+        # X11 for VTK
+        export LD_LIBRARY_PATH="${pkgs.xorg.libXrender}/lib:${pkgs.xorg.libXext}/lib:${pkgs.xorg.libX11}/lib:$LD_LIBRARY_PATH"
+        # Pass informtation to VSCode. This will be picked up by Jupyter Notebooks opened in VSCode.
         echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" > .env
 
         # Set up uv
@@ -29,8 +34,9 @@
         echo "Even with 'uv venv', this will create a venv with numpy. It is available in PYTHONPATH since nix exposes packages that way." 
 
         echo "To use Python venv, you can do"
-        echo "uv venv"
-        echo "uv init . && source .venv/bin/activate"
+        echo "uv sync && .venv/bin/python"
+        echo
+        echo "`source .venv/bin/activate` seems not to work due to trickiness with the Nix package manager."
       '';
     };
   };
